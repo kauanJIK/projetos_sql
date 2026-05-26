@@ -1,20 +1,27 @@
-# Modelagem e Consultas de Banco de Dados: Clone do Spotify 🎵
+# Modelagem Relacional e Consultas Avançadas: App de Música 🎵
 
-Este repositório contém um projeto prático em SQL onde desenvolvi e organizei a estrutura de banco de dados para um serviço de streaming de música simplificado. 
+Este repositório apresenta o desenvolvimento completo de um banco de dados relacional para um ecossistema simplificado de um aplicativo de streaming de música. O projeto abrange desde a criação e normalização das tabelas até a inserção de dados fictícios e geração de relatórios analíticos complexos.
 
-O script aborda desde a criação das tabelas e relacionamentos até a inserção de registros fictícios e execução de consultas complexas.
+## 📊 Estrutura e Modelagem do Banco (Schema)
+O banco foi modelado utilizando restrições de integridade estritas (`PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL`, `CHECK`) e tabelas associativas para garantir a consistência dos dados.
 
-## 📊 Estrutura do Banco de Dados
-O sistema conta com relacionamentos de chaves estrangeiras (`FOREIGN KEY`) entre as seguintes entidades:
-* **Usuários:** Dados de perfil e preferências.
-* **Artistas, Músicas e Álbuns:** Catálogo musical detalhado por categoria.
-* **Playlists:** Listas de reprodução criadas pelos usuários.
-* **Tabelas de Relacionamento:** Controle de músicas favoritadas, reproduções feitas e modos de reprodução nas playlists.
+* **Usuários:** Dados cadastrais com validação de segurança para tamanho mínimo de senha.
+* **Artistas e Músicas:** Catálogo musical categorizado por género (Trap, K-Pop, Pop, Lo-Fi).
+* **Álbuns e Músicas:** Relacionamento estruturado através da tabela associativa `AlbumMusica`.
+* **Playlists:** Controle de listas criadas por utilizadores e ordenação de reprodução (`PlaylistUsuario`).
+* **Interações:** Histórico detalhado de reproduções com suporte a data e hora (`TIMESTAMP`), além do mapeamento de faixas favoritas.
 
-## 🛠️ Conceitos Aplicados
-* **DDL (Data Definition Language):** Criação de tabelas (`CREATE TABLE`) com restrições de integridade (`PRIMARY KEY`, `NOT NULL`, `CHECK`).
-* **DML (Data Manipulation Language):** Inserção de dados em massa (`INSERT INTO`).
-* **DQL (Data Query Language):** Consultas de dados utilizando múltiplos joins (`INNER JOIN`) para cruzar dados de diferentes tabelas de maneira lógica.
+## 🛠️ Recursos Técnicos Utilizados
+* **Garantia de Integridade:** Uso de `DROP TABLE ... CASCADE` para reconfiguração limpa do ambiente de desenvolvimento.
+* **Normalização de Dados:** Resolução de relacionamentos Muitos-para-Muitos (N:N) de forma eficiente.
+* **Manipulação de Tipos Avançados:** Uso do tipo `TIMESTAMP` para registrar com precisão o momento exato das reproduções (`YYYY-MM-DD HH:MM:SS`).
 
-## 🚀 Como rodar o código
-O script foi escrito seguindo a sintaxe padrão do SQL e pode ser executado diretamente em qualquer SGBD compatível (como PostgreSQL ou MySQL).
+## 📈 Consultas Analíticas (DQL) Desenvolvidas
+O script inclui 10 consultas prontas focadas em extração de relatórios de negócio, aplicando:
+1. **INNER JOIN Múltiplos:** Cruzamento de até 4 tabelas simultaneamente para mapear as músicas dentro das playlists de cada utilizador.
+2. **Filtros Avançados (`WHERE`):** Isolamento de dados, como o rastreamento apenas de músicas ouvidas até ao fim.
+3. **Agregações e Agrupamentos (`GROUP BY` + `COUNT`):** Geração de relatórios de performance, como o ranking dos artistas mais reproduzidos na plataforma.
+4. **Formatação de Saída:** Uso de *Aliases* (`AS "Nome da Coluna"`) para gerar relatórios limpos e de fácil leitura, ordenados (`ORDER BY`) alfabeticamente.
+
+## 🚀 Como Executar
+O script foi escrito em SQL padrão e está pronto para ser executado em ferramentas como PostgreSQL, MySQL ou qualquer IDE de banco de dados compatível. Basta copiar o conteúdo do arquivo `Projeto_Final_BEATSZ.sql` e executá-lo no seu SGBD.
